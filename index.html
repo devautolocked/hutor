@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>Мой Хутор: Чиназес PRO</title>
+  <title>Мой Хутор: Чиназес v3</title>
   <script src="https://telegram.org"></script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,8 +18,8 @@
       </div>
     </div>
     <div class="currencies">
-      <button class="icon-btn" id="btn-time" title="Время суток">☀️</button>
-      <button class="icon-btn" id="btn-sound" title="Звук">🔊</button>
+      <button class="icon-btn" id="btn-time">☀️</button>
+      <button class="icon-btn" id="btn-sound">🔊</button>
       <div class="curr-pill passive">+<span id="passive-rate">0</span>/с</div>
       <div class="curr-pill gold">💰 <span id="coins">100</span></div>
     </div>
@@ -27,45 +27,41 @@
 
   <div class="hype-box">
     <div class="hype-top">
-      <span id="hype-label">🔥 Сельский Движ (5 заказов = x2)</span>
-      <span id="hype-count">0 / 5</span>
+      <span id="hype-label">🔥 Сельский Движ (5 = x2)</span>
+      <span id="hype-count">0/5</span>
     </div>
     <div class="hype-track"><div class="hype-fill" id="hype-fill"></div></div>
   </div>
 
   <main class="scene day" id="scene">
-    <div class="sky" id="sky">
-      <div class="celestial" id="celestial"></div>
+    <div class="sky">
+      <div class="celestial"></div>
       <div class="cloud c1"></div>
       <div class="cloud c2"></div>
     </div>
 
+    <!-- Летающий случайный бонус -->
+    <div class="event-target" id="event-target" style="display:none">🛸</div>
+
     <div class="landscape">
       <div class="hill-back"></div>
       <div class="hill-front"></div>
-      
-      <!-- Изба с подсветкой окон ночью -->
-      <div class="building house-pos" id="b-house">
+      <div class="building house-pos">
         <svg viewBox="0 0 120 110" width="110" height="100">
           <polygon points="10,45 60,10 110,45" fill="#c0392b" stroke="#5a1a12" stroke-width="3"/>
           <rect x="20" y="45" width="80" height="55" fill="#d38d46" stroke="#5e3a16" stroke-width="3"/>
           <rect x="48" y="65" width="24" height="35" fill="#6e3b17" stroke="#3d1f0a" stroke-width="2"/>
           <rect class="win" x="28" y="55" width="16" height="16" fill="#81ecec" stroke="#fff" stroke-width="2"/>
           <rect class="win" x="76" y="55" width="16" height="16" fill="#81ecec" stroke="#fff" stroke-width="2"/>
-          <rect x="82" y="18" width="12" height="20" fill="#7f8c8d" stroke="#2c3e50" stroke-width="2"/>
         </svg>
       </div>
-
       <div class="building mangal-pos">
         <div class="smoke s1">💨</div>
-        <div class="smoke s2">💨</div>
         <div style="font-size:46px">🍖</div>
       </div>
-
       <div class="building banya-pos locked" id="b-banya">🧖‍♂️</div>
       <div class="building tractor-pos locked" id="b-tractor">🚜</div>
       <div class="building pool-pos locked" id="b-pool">🏊‍♂️</div>
-
       <div class="fence"></div>
     </div>
 
@@ -74,60 +70,46 @@
 
   <nav class="bottom-nav">
     <button class="nav-btn green" id="btn-shop">🛠️ Хутор</button>
-    <button class="nav-btn purple" id="btn-quests">📜 Квесты</button>
+    <button class="nav-btn purple" id="btn-quests">📜 Дела</button>
     <button class="nav-btn blue" id="btn-top">🏆 Топ</button>
     <button class="nav-btn orange" id="btn-share">📢 Братку</button>
   </nav>
 
-  <!-- МАГАЗИН -->
   <div class="modal" id="modal-shop">
     <div class="modal-sheet">
-      <div class="sheet-header">
-        <h2>🛠️ Улучшение Хутора</h2>
-        <button class="close-x" data-close="modal-shop">✕</button>
-      </div>
+      <div class="sheet-header"><h2>🛠️ Улучшение Хутора</h2><button class="close-x" data-close="modal-shop">✕</button></div>
       <div class="tabs">
-        <button class="tab active" data-tab="active">🔥 Кухня (Заказы)</button>
-        <button class="tab" data-tab="passive">🌾 Ферма (Пассив)</button>
+        <button class="tab active" data-tab="active">🔥 Кухня</button>
+        <button class="tab" data-tab="passive">🌾 Ферма</button>
       </div>
       <div id="shop-list"></div>
     </div>
   </div>
 
-  <!-- КВЕСТЫ И БОНУС -->
   <div class="modal" id="modal-quests">
     <div class="modal-sheet">
-      <div class="sheet-header">
-        <h2>📜 Дела на Хуторе</h2>
-        <button class="close-x" data-close="modal-quests">✕</button>
-      </div>
+      <div class="sheet-header"><h2>📜 Задания и Бонус</h2><button class="close-x" data-close="modal-quests">✕</button></div>
       <div class="bonus-card">
-        <div><b>🧺 Посылка от Бабушки</b><br><small style="color:#a8e063">+300 💰 каждые 2 часа</small></div>
+        <div><b>🧺 Посылка от Бабушки</b><br><small style="color:#a8e063">+300 💰 раз в 2 часа</small></div>
         <button class="buy-btn" id="claim-bonus-btn">Забрать</button>
       </div>
       <div id="quests-list"></div>
     </div>
   </div>
 
-  <!-- ТОП -->
   <div class="modal" id="modal-top">
     <div class="modal-sheet">
-      <div class="sheet-header">
-        <h2>🏆 Форбс Хутора</h2>
-        <button class="close-x" data-close="modal-top">✕</button>
-      </div>
+      <div class="sheet-header"><h2>🏆 Форбс Хутора</h2><button class="close-x" data-close="modal-top">✕</button></div>
       <div id="top-list"></div>
     </div>
   </div>
 
-  <!-- ОФЛАЙН ДОХОД -->
   <div class="modal" id="modal-offline">
     <div class="modal-sheet" style="text-align:center">
-      <h2>🌾 С возвращением на хутор!</h2>
-      <div style="font-size:60px;margin:12px 0">🚜💰</div>
-      <p style="opacity:.85;margin-bottom:15px">Пока тебя не было, твоя ферма наработала:</p>
-      <div style="font-size:32px;font-weight:900;color:#ffd54f;margin-bottom:18px" id="offline-amount">+0 💰</div>
-      <button class="claim-btn" data-close="modal-offline">Отлично, чиназес!</button>
+      <h2>🌾 С возвращением!</h2>
+      <p style="margin:10px 0">Ферма наработала без тебя:</p>
+      <div style="font-size:30px;font-weight:900;color:#ffd54f;margin-bottom:15px" id="offline-amount">+0 💰</div>
+      <button class="claim-btn" data-close="modal-offline">Чиназес!</button>
     </div>
   </div>
 
